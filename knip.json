@@ -1,0 +1,13 @@
+{
+	"entry": [
+		"src/server/main.ts",
+		"src/client/main.tsx",
+		"scripts/*.ts",
+		"test/**/*.test.ts"
+	],
+	"ignoreDependencies": ["@effect/platform-node-shared", "@swc/core"],
+	"ignoreIssues": {
+		"src/shared/bun-side.ts": ["namespaceMembers"],
+		"src/shared/generated/**": ["namespaceMembers"]
+	}
+}
