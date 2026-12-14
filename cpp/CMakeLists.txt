@@ -35,10 +35,22 @@ add_library(domain STATIC
 target_include_directories(domain PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(domain PUBLIC reflectcpp::reflectcpp)
 
+find_package(Threads REQUIRED)
+
+# The core: how it serves the domain's operations over Effect JSON-RPC via
+# <rfl/rpc/effect.hpp>, and launches the BFF.
+add_executable(core
+	server/launcher.cpp
+	server/main.cpp
+	server/tcp_server.cpp
+	server/watchdog.cpp
+)
+target_link_libraries(core PRIVATE domain Threads::Threads)
+
 # Prints the protocol's JSON RPC manifest, which bun run generate reads.
 add_executable(protocol_manifest tools/protocol_manifest.cpp)
 target_link_libraries(protocol_manifest PRIVATE domain)
 
-foreach(target domain protocol_manifest)
+foreach(target domain core protocol_manifest)
 	target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
 endforeach()
